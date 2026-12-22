@@ -19,12 +19,17 @@ sed -i '/^ nftables,$/a\ dnsmasq-base,' debian/control
 grep -Fq 'dh_auto_install -- USE_SYSTEMD=0 USE_DBUS_ACTIVATION=0 USE_NFTABLES=1' debian/rules
 grep -Fxq ' dnsmasq-base,' debian/control
 
+cp -a "$repo_dir/debian/firewalld" debian/
+echo 'debian/firewalld usr/lib/' >> debian/waydroid.install
+
 debian_version="$(dpkg-parsechangelog --show-field Version)"
-nitrux_version="${debian_version}+nitrux1"
+nitrux_version="${debian_version}+nitrux2"
 echo "Building Waydroid $nitrux_version"
 dch --newversion "$nitrux_version" --distribution nitrux \
     --force-distribution --maintmaint \
     "Leave container startup to waydroid-openrc and depend on dnsmasq-base for networking."
+dch --append --distribution nitrux --force-distribution --maintmaint \
+    "Install a firewalld zone for Waydroid DHCP and DNS and allow outbound IPv4 forwarding."
 
 mk-build-deps -i -t "apt-get --yes" -r
 debuild -b -uc -us

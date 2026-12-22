@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<zone>
+  <short>Waydroid</short>
+  <interface name="waydroid0"/>
+  <service name="dhcp"/>
+  <service name="dns"/>
+</zone>
